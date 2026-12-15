@@ -68,6 +68,11 @@
     var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
     if (m.sana === 'hello') { try { e.source.postMessage({ sana: 'shell', perm: perm }, '*'); } catch (x) {} }
     else if (m.sana === 'perm') { if ('Notification' in window) Notification.requestPermission().then(function (p) { try { e.source.postMessage({ sana: 'shell', perm: p }, '*'); } catch (x) {} }); }
+    else if (m.sana === 'dl' && m.b64) {   // تنزيل ملف (إكسيل التقارير) من الصفحة الأم
+      try { var b = atob(m.b64), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([u], { type: m.mime || 'application/octet-stream' })), a = document.createElement('a');
+        a.href = url; a.download = String(m.name || 'file').replace(/[\\\/:*?"<>|]/g, '-'); document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 3000); } catch (x) {}
+    }
     else if (m.sana === 'badge') {
       try { if (navigator.setAppBadge) { if (m.n) navigator.setAppBadge(m.n); else navigator.clearAppBadge(); } } catch (x) {}
       document.title = (m.n ? '(' + m.n + ') ' : '') + 'سنا الأندلس';
