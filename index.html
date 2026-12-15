@@ -47,15 +47,37 @@
 
   /* شرح التثبيت (مرة واحدة لو مش متثبت) */
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), h = document.getElementById('help'), deferred = null;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), mobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent), mac = /macintosh/i.test(navigator.userAgent) && !('ontouchend' in document), safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent), h = document.getElementById('help'), deferred = null;
   function showHelp(html) { try { if (localStorage.getItem('sanaHelpX')) return; } catch (e) {} h.innerHTML = '<button class="x" onclick="h.style.display=\'none\';try{localStorage.setItem(\'sanaHelpX\',1)}catch(e){}">×</button>' + html; h.style.display = 'block'; }
   window.h = h;
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferred = e;
-    showHelp('📲 <b>ثبّت تطبيق سنا الأندلس</b> على الموبايل عشان يفتح من أيقونة على الشاشة زي أي تطبيق.<div style="margin-top:8px"><button class="btn" id="inst">تثبيت التطبيق</button></div>');
+    showHelp('📲 <b>ثبّت تطبيق سنا الأندلس</b> على ' + (mobile ? 'الموبايل' : 'الكمبيوتر') + ' عشان يفتح من أيقونة' + (mobile ? ' على الشاشة' : ' على سطح المكتب وشريط المهام') + ' زي أي برنامج.<div style="margin-top:8px"><button class="btn" id="inst">تثبيت التطبيق</button></div>');
     document.getElementById('inst').onclick = function () { deferred.prompt(); deferred.userChoice.then(function () { h.style.display = 'none'; }); };
   });
+  if (!mobile && !standalone) setTimeout(function () {   // كمبيوتر: لو المتصفح ماعرضش زرار التثبيت
+    if (deferred) return;
+    if (mac && safari) showHelp('💻 <b>عشان تثبّت التطبيق على الماك:</b> من قايمة <b>File (ملف)</b> فوق ← <b>Add to Dock (إضافة إلى Dock)</b>.');
+    else showHelp('💻 <b>عشان تثبّت التطبيق على الكمبيوتر:</b> افتح الصفحة دي من <b>Google Chrome</b> أو <b>Microsoft Edge</b> ← دوس أيقونة التثبيت <b>⊕</b> في آخر شريط العنوان (أو من القايمة ⋮ ← «تثبيت سنا الأندلس» / «التطبيقات ← تثبيت هذا الموقع كتطبيق»).');
+  }, 4000);
   if (ios && !standalone) setTimeout(function () { showHelp('📲 <b>عشان تثبّت التطبيق على الآيفون:</b> افتح الصفحة دي من <b>Safari</b> ← دوس زرار المشاركة <b>⬆️</b> تحت ← اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ← <b>إضافة</b>.'); }, 2500);
+
+  /* رسايل من النظام: عدد الإشعارات على أيقونة التطبيق + إشعار الجهاز لما ييجي جديد والتطبيق في الخلفية */
+  window.addEventListener('message', function (e) {
+    var m = e.data || {}; if (!m.sana || !/(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(new URL(e.origin).hostname)) return;
+    var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+    if (m.sana === 'hello') { try { e.source.postMessage({ sana: 'shell', perm: perm }, '*'); } catch (x) {} }
+    else if (m.sana === 'perm') { if ('Notification' in window) Notification.requestPermission().then(function (p) { try { e.source.postMessage({ sana: 'shell', perm: p }, '*'); } catch (x) {} }); }
+    else if (m.sana === 'badge') {
+      try { if (navigator.setAppBadge) { if (m.n) navigator.setAppBadge(m.n); else navigator.clearAppBadge(); } } catch (x) {}
+      document.title = (m.n ? '(' + m.n + ') ' : '') + 'سنا الأندلس';
+      if (m.notify && document.hidden && perm === 'granted') {
+        var o = { body: m.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'sana', renotify: true, dir: 'rtl', lang: 'ar' };
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (r) { r.showNotification(m.title || 'سنا الأندلس', o); }).catch(function () { try { new Notification(m.title || 'سنا الأندلس', o); } catch (x) {} });
+        else { try { new Notification(m.title || 'سنا الأندلس', o); } catch (x) {} }
+      }
+    }
+  });
 </script>
 </body>
 </html>
