@@ -34,7 +34,7 @@
 <div id="splash"><img src="icons/icon-512.png" alt=""><div class="t">شركة سنا الأندلس للمقاولات</div><div class="bar"><i></i></div><div class="s">جاري فتح النظام...</div></div>
 <div id="off"><img src="icons/icon-192.png" width="96" alt=""><div style="font-weight:bold;color:#00703c">مفيش اتصال بالإنترنت</div><div style="color:#555;font-size:14px">النظام محتاج إنترنت — اتأكد من الاتصال وجرّب تاني</div><button class="btn" onclick="location.reload()">🔄 حاول تاني</button></div>
 <div id="help"></div>
-<iframe id="app" title="نظام إدارة الموقع" allow="geolocation *; camera *; microphone *; clipboard-read *; clipboard-write *; fullscreen *"></iframe>
+<iframe id="app" title="نظام إدارة الموقع" allow="geolocation *; camera *; microphone *; clipboard-read *; clipboard-write *; fullscreen *; web-share *"></iframe>
 <script>
   /* لينك النظام (الإصدار المنشور) — لو اتغيّر بيتعدّل هنا بس */
   var APP_URL = 'https://script.google.com/macros/s/AKfycbyH8fRdKsVqrIt8432-L1L6aup24bi2QsuhfMCLcHv0c61WA7fheNVxnj3w3AbXijpB/exec';
@@ -62,12 +62,20 @@
   }, 4000);
   if (ios && !standalone) setTimeout(function () { showHelp('📲 <b>عشان تثبّت التطبيق على الآيفون:</b> افتح الصفحة دي من <b>Safari</b> ← دوس زرار المشاركة <b>⬆️</b> تحت ← اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ← <b>إضافة</b>.'); }, 2500);
 
+  function toFile(m) { var b = atob(m.b64), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new File([u], String(m.name || 'file').replace(/[\\\/:*?"<>|]/g, '-'), { type: m.mime || 'application/octet-stream' }); }
+  function canShareFiles() { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] })); } catch (e) { return false; } }
   /* رسايل من النظام: عدد الإشعارات على أيقونة التطبيق + إشعار الجهاز لما ييجي جديد والتطبيق في الخلفية */
   window.addEventListener('message', function (e) {
     var m = e.data || {}; if (!m.sana || !/(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(new URL(e.origin).hostname)) return;
     var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
-    if (m.sana === 'hello') { try { e.source.postMessage({ sana: 'shell', perm: perm }, '*'); } catch (x) {} }
-    else if (m.sana === 'perm') { if ('Notification' in window) Notification.requestPermission().then(function (p) { try { e.source.postMessage({ sana: 'shell', perm: p }, '*'); } catch (x) {} }); }
+    var reply = function (o) { try { e.source.postMessage(o, '*'); } catch (x) {} };
+    if (m.sana === 'hello') reply({ sana: 'shell', perm: perm, share: canShareFiles() });
+    else if (m.sana === 'share') {   // مشاركة PDF (واتساب) من قايمة المشاركة بتاعة الموبايل
+      var fl; try { fl = toFile(m); } catch (x) { return reply({ sana: 'shared', ok: false, err: 'bad' }); }
+      if (!canShareFiles()) return reply({ sana: 'shared', ok: false, err: 'unsupported' });
+      navigator.share({ files: [fl], title: m.name, text: m.text || '' }).then(function () { reply({ sana: 'shared', ok: true }); }).catch(function (x) { reply({ sana: 'shared', ok: false, err: (x && x.name) || 'error' }); });
+    }
+    else if (m.sana === 'perm') { if ('Notification' in window) Notification.requestPermission().then(function (p) { reply({ sana: 'shell', perm: p, share: canShareFiles() }); }); }
     else if (m.sana === 'dl' && m.b64) {   // تنزيل ملف (إكسيل التقارير) من الصفحة الأم
       try { var b = atob(m.b64), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
         var url = URL.createObjectURL(new Blob([u], { type: m.mime || 'application/octet-stream' })), a = document.createElement('a');
