@@ -1,96 +1,207 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8">
-<title>سنا الأندلس</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#00703c">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="سنا الأندلس">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MNZI</title>
+<meta name="theme-color" content="#1f4d3a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MNZI">
 <style>
-  html, body { margin: 0; height: 100%; background: #fff; font-family: Tahoma, Arial, sans-serif; overflow: hidden; }
-  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; padding-top: env(safe-area-inset-top); box-sizing: border-box; }
-  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #fff; transition: opacity .4s; z-index: 2; }
-  #splash img { width: 140px; }
-  #splash .t { color: #00703c; font-weight: bold; font-size: 18px; }
-  #splash .s { color: #666; font-size: 13px; }
-  .bar { width: 140px; height: 4px; background: #e6f4ec; border-radius: 4px; overflow: hidden; }
-  .bar i { display: block; width: 40%; height: 100%; background: #00a34f; animation: go 1.1s infinite ease-in-out; }
-  @keyframes go { 0% { margin-right: -40%; } 100% { margin-right: 100%; } }
-  #off { display: none; position: fixed; inset: 0; z-index: 3; background: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 20px; }
-  .btn { background: #00703c; color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font-size: 15px; text-decoration: none; font-family: inherit; }
-  .btn.o { background: #fff; color: #00703c; border: 1.5px solid #00703c; }
-  #help { display: none; position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 4; background: #fffbd6; border: 1px solid #e0b800; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; box-shadow: 0 2px 10px #0002; }
-  #help b { color: #00703c; }
-  #help .x { float: left; border: 0; background: none; font-size: 18px; cursor: pointer; }
+  html,body{margin:0;height:100%;background:#f4f3ee;font-family:Tahoma,Arial,sans-serif;overflow:hidden}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#f4f3ee}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;z-index:5;transition:opacity .3s}
+  #splash img{width:150px}
+  #splash .t{color:#1f4d3a;font-weight:bold;font-size:18px}
+  #splash .s{color:#666;font-size:13px}
+  .spin{width:34px;height:34px;border:4px solid #d9e4de;border-top-color:#1f4d3a;border-radius:50%;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  #off{display:none;position:fixed;inset:0;background:#fff;z-index:6;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:20px}
+  .btn{background:#1f4d3a;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:15px;font-family:inherit;cursor:pointer}
+  #ov{display:none;position:fixed;inset:0;z-index:8;background:rgba(15,35,27,.55);align-items:center;justify-content:center;padding:18px}
+  #ov .card{background:#fff;border-radius:18px;max-width:380px;width:100%;padding:22px 20px 18px;text-align:center;box-shadow:0 10px 40px #0004;line-height:1.75;font-size:14.5px}
+  #ov .card img{width:84px;border-radius:18px}
+  #ov h3{margin:8px 0 6px;color:#1f4d3a;font-size:19px}
+  #ov .steps{text-align:right;background:#f4f7f5;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+  #ov .ic{font-size:44px;line-height:1.2}
+  #ov .dots{margin:4px 0 8px;color:#bbb;letter-spacing:4px}
+  #ov .dots b{color:#1f4d3a}
+  #ov .btn{width:100%;margin-top:8px;padding:12px;font-size:16px}
+  #ov .lnk{display:block;width:100%;margin-top:6px;background:none;border:0;color:#666;font-size:14px;font-family:inherit;padding:8px;cursor:pointer}
+  #ov .ok{color:#1f7a3a;font-weight:bold}
+  #ov .bad{color:#b3261e}
+  #fab{display:none;position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;background:#1f4d3a;color:#fff;border:0;border-radius:22px;padding:9px 14px;font-size:13.5px;font-family:inherit;box-shadow:0 2px 10px #0003;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="splash"><img src="icons/icon-512.png" alt=""><div class="t">شركة سنا الأندلس للمقاولات</div><div class="bar"><i></i></div><div class="s">جاري فتح النظام...</div></div>
-<div id="off"><img src="icons/icon-192.png" width="96" alt=""><div style="font-weight:bold;color:#00703c">مفيش اتصال بالإنترنت</div><div style="color:#555;font-size:14px">النظام محتاج إنترنت — اتأكد من الاتصال وجرّب تاني</div><button class="btn" onclick="location.reload()">🔄 حاول تاني</button></div>
-<div id="help"></div>
-<iframe id="app" title="نظام إدارة الموقع" allow="geolocation *; camera *; microphone *; clipboard-read *; clipboard-write *; fullscreen *; web-share *"></iframe>
+<div id="splash"><img src="icon-512.png" alt=""><div class="t" dir="ltr" style="letter-spacing:2px">MNZI</div><div class="spin"></div><div class="s">جاري التحميل…</div></div>
+<div id="off"><div style="font-size:42px">📶</div><b>مفيش اتصال بالإنترنت</b><div style="color:#666">النظام محتاج نت عشان يشتغل. اتأكد من النت وجرّب تاني.</div><button class="btn" onclick="location.reload()">جرّب تاني</button></div>
+<div id="ov"><div class="card" id="ovc"></div></div>
+<iframe id="app" title="MNZI — شبكة الإدارة المتكاملة للمناطق والمواقع" allow="geolocation *; camera *; microphone *; clipboard-read *; clipboard-write *; fullscreen *; web-share *"></iframe>
 <script>
-  /* لينك النظام (الإصدار المنشور) — لو اتغيّر بيتعدّل هنا بس */
-  var APP_URL = 'https://script.google.com/macros/s/AKfycbyH8fRdKsVqrIt8432-L1L6aup24bi2QsuhfMCLcHv0c61WA7fheNVxnj3w3AbXijpB/exec';
-  var f = document.getElementById('app'), sp = document.getElementById('splash');
-  function hideSplash() { sp.style.opacity = 0; setTimeout(function () { sp.style.display = 'none'; }, 400); }
-  if (!navigator.onLine) { document.getElementById('off').style.display = 'flex'; }
-  else { f.src = APP_URL; f.onload = hideSplash; setTimeout(hideSplash, 12000); }
-  window.addEventListener('online', function () { if (document.getElementById('off').style.display === 'flex') location.reload(); });
+/* رابط النظام لكل شركة (رابط النشر بتاع Apps Script اللي آخره /exec) — نفس الملفات بتترفع على ريبو كل شركة،
+   والصفحة بتختار الرابط من اسم الريبو في العنوان (github.io/<الريبو>/). أي ريبو مش في القايمة بيفتح نسخة MNZI. */
+var APPS = {
+  'mnzi-app': 'https://script.google.com/macros/s/AKfycbz7RtKu25RnWSapIg1vbpzn9Wg9lJBlkOlSQT4XP7P30Zid6_vfJUZyz-JrA_Un8UiR/exec',   // نسخة MNZI
+  'sana': 'https://script.google.com/macros/s/AKfycbyH8fRdKsVqrIt8432-L1L6aup24bi2QsuhfMCLcHv0c61WA7fheNVxnj3w3AbXijpB/exec'        // سنا الأندلس (الموقع الأساسي)
+};
+var APP_URL = APPS[(location.pathname.split('/')[1] || '').toLowerCase()] || APPS['mnzi-app'];
+var APP_NAME = 'MNZI';   // الاسم في رسالة التثبيت والإشعارات
+
+(function () {
+  var f = document.getElementById('app'), sp = document.getElementById('splash'), off = document.getElementById('off');
+  function hide() { sp.style.opacity = 0; setTimeout(function () { sp.style.display = 'none'; }, 300); }
+  if (!navigator.onLine) { off.style.display = 'flex'; sp.style.display = 'none'; }
+  else { f.addEventListener('load', function () { setTimeout(hide, 600); }); setTimeout(hide, 12000); f.src = APP_URL; }
+  window.addEventListener('online', function () { if (off.style.display === 'flex') location.reload(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 
-  /* شرح التثبيت (مرة واحدة لو مش متثبت) */
-  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), mobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent), mac = /macintosh/i.test(navigator.userAgent) && !('ontouchend' in document), safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent), h = document.getElementById('help'), deferred = null;
-  function showHelp(html) { try { if (localStorage.getItem('sanaHelpX')) return; } catch (e) {} h.innerHTML = '<button class="x" onclick="h.style.display=\'none\';try{localStorage.setItem(\'sanaHelpX\',1)}catch(e){}">×</button>' + html; h.style.display = 'block'; }
-  window.h = h;
-  window.addEventListener('beforeinstallprompt', function (e) {
+  /* 📲 أول ما الرابط يتفتح (ومش متثبّت): رسالة تثبيت في نص الشاشة.
+     ✅ بعد التثبيت، أول مرة يفتح من الأيقونة: الأذونات واحدة ورا التانية (الموقع ← الكاميرا والميكروفون ← الإشعارات) */
+  var ua = navigator.userAgent, standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && 'ontouchend' in document), android = /android/i.test(ua);
+  var iosSafari = ios && !/crios|fxios|edgios|opios|fban|fbav|instagram|line\//i.test(ua) && /safari/i.test(ua);
+  var ov = document.getElementById('ov'), ovc = document.getElementById('ovc'), deferred = null, instShown = '';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function show(html) { ovc.innerHTML = html; ov.style.display = 'flex'; }
+  function closeOv() { ov.style.display = 'none'; }
+  function $id(id) { return document.getElementById(id); }
+  var HEAD = '<img src="icon-192.png" alt=""><h3>ثبّت تطبيق ' + APP_NAME + '</h3><div>يُفتح من أيقونة على الشاشة مثل أي تطبيق، وتصلك عليه الإشعارات.</div>';
+  function later() { ls('mnziInstLater', String(Date.now())); closeInst(); }
+  function snoozed() { var t = +(ls('mnziInstLater') || 0); return Date.now() - t < 864e5; }   // «ليس الآن» بس = ترجع تظهر بعد يوم • «حسنًا» بتقفلها للزيارة دي بس
+  function closeInst() { closeOv(); if (!standalone && instShown !== 'done') fab.style.display = 'block'; }
+  function installBtn() {
+    instShown = 'btn';
+    show(HEAD + '<button class="btn" id="inst">📲 تثبيت التطبيق</button><button class="lnk" id="lt">ليس الآن</button>');
+    $id('lt').onclick = later;
+    $id('inst').onclick = function () { var d = deferred; if (!d) return; d.prompt(); d.userChoice.then(function (c) { deferred = null; if (c && c.outcome === 'accepted') installed(); else closeInst(); }); };
+  }
+  function installSteps() {
+    instShown = 'steps'; var st;
+    if (ios) st = (iosSafari ? '' : '0. افتح هذا الرابط في <b>Safari</b> (إذا كان مفتوحًا من واتساب أو Chrome: انسخ الرابط وافتحه في Safari).<br>')
+      + '1. اضغط زر المشاركة <b>⬆️</b> (أسفل Safari).<br>2. اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.<br>3. اضغط <b>«إضافة»</b>، ثم افتح التطبيق من الأيقونة.';
+    else if (android) st = '1. إذا كان الرابط مفتوحًا من واتساب: اضغط ⋮ في الأعلى ← <b>«فتح في Chrome»</b>.<br>2. في Chrome اضغط ⋮ في الأعلى.<br>3. اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.';
+    else st = 'افتح الصفحة من <b>Chrome</b> أو <b>Edge</b>، واضغط أيقونة التثبيت <b>⊕</b> في آخر شريط العنوان.';
+    show(HEAD + '<div class="steps">' + st + '</div><button class="btn" id="ok1">حسنًا</button>');
+    $id('ok1').onclick = closeInst;
+  }
+  function installed() {
+    instShown = 'done'; fab.style.display = 'none';
+    show('<div class="ic">✅</div><h3>تم تثبيت التطبيق</h3><div>افتح <b>' + APP_NAME + '</b> من الأيقونة على الشاشة.<br>في أول مرة سيطلب منك السماح بالموقع والكاميرا والإشعارات.</div><button class="btn" id="ok2">حسنًا</button>');
+    $id('ok2').onclick = closeOv;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {   // أندرويد Chrome والكمبيوتر: زرار تثبيت حقيقي
     e.preventDefault(); deferred = e;
-    showHelp('📲 <b>ثبّت تطبيق سنا الأندلس</b> على ' + (mobile ? 'الموبايل' : 'الكمبيوتر') + ' عشان يفتح من أيقونة' + (mobile ? ' على الشاشة' : ' على سطح المكتب وشريط المهام') + ' زي أي برنامج.<div style="margin-top:8px"><button class="btn" id="inst">تثبيت التطبيق</button></div>');
-    document.getElementById('inst').onclick = function () { deferred.prompt(); deferred.userChoice.then(function () { h.style.display = 'none'; }); };
+    if (!standalone && instShown !== 'done' && (!snoozed() || ov.style.display === 'flex')) installBtn();   // لو شرح الخطوات ظاهر يتبدل بالزرار
   });
-  if (!mobile && !standalone) setTimeout(function () {   // كمبيوتر: لو المتصفح ماعرضش زرار التثبيت
-    if (deferred) return;
-    if (mac && safari) showHelp('💻 <b>عشان تثبّت التطبيق على الماك:</b> من قايمة <b>File (ملف)</b> فوق ← <b>Add to Dock (إضافة إلى Dock)</b>.');
-    else showHelp('💻 <b>عشان تثبّت التطبيق على الكمبيوتر:</b> افتح الصفحة دي من <b>Google Chrome</b> أو <b>Microsoft Edge</b> ← دوس أيقونة التثبيت <b>⊕</b> في آخر شريط العنوان (أو من القايمة ⋮ ← «تثبيت سنا الأندلس» / «التطبيقات ← تثبيت هذا الموقع كتطبيق»).');
-  }, 4000);
-  if (ios && !standalone) setTimeout(function () { showHelp('📲 <b>عشان تثبّت التطبيق على الآيفون:</b> افتح الصفحة دي من <b>Safari</b> ← دوس زرار المشاركة <b>⬆️</b> تحت ← اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ← <b>إضافة</b>.'); }, 2500);
+  window.addEventListener('appinstalled', function () { deferred = null; installed(); });
+  /* 📲 زرار صغير ثابت لما النافذة تتقفل: يرجّعها في أي وقت (حتى بعد «ليس الآن») */
+  var fab = document.createElement('button'); fab.id = 'fab'; fab.type = 'button'; fab.textContent = '📲 تثبيت التطبيق';
+  fab.onclick = function () { fab.style.display = 'none'; if (deferred) installBtn(); else installSteps(); };
+  document.body.appendChild(fab);
+  if (!standalone) setTimeout(function () { if (instShown) return; if (snoozed()) fab.style.display = 'block'; else installSteps(); }, ios ? 1200 : 3000);
 
-  function toFile(m) { var b = atob(m.b64), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new File([u], String(m.name || 'file').replace(/[\\\/:*?"<>|]/g, '-'), { type: m.mime || 'application/octet-stream' }); }
+  /* 🔐 الأذونات — مرة واحدة بعد التثبيت. اللي متسمح بيه قبل كده بيتخطى */
+  var PERMS = [
+    { ic: '📍', t: 'الموقع', d: 'لتسجيل الحضور والانصراف وصور الموقع بمكانك.', q: ['geolocation'], ok: !!navigator.geolocation,
+      ask: function () { return new Promise(function (res) { navigator.geolocation.getCurrentPosition(function () { res('granted'); }, function (e) { res(e && e.code === 1 ? 'denied' : 'granted'); }, { timeout: 20000, maximumAge: 600000 }); }); } },
+    { ic: '📷', t: 'الكاميرا والميكروفون', d: 'لصور الحضور والفواتير والمعدات، والرسائل الصوتية في الدردشة.', q: ['camera', 'microphone'], ok: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+      ask: function () {
+        function stop(s) { try { s.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return 'granted'; }
+        return navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then(stop).catch(function (e) {
+          if (e && e.name === 'NotAllowedError') return 'denied';
+          return navigator.mediaDevices.getUserMedia({ video: true }).then(stop).catch(function (x) { return x && x.name === 'NotAllowedError' ? 'denied' : 'granted'; });   // موبايل من غير مايك
+        });
+      } },
+    { ic: '🔔', t: 'الإشعارات', d: 'لتصلك التنبيهات بالطلبات والاعتمادات والرسائل الجديدة.', q: ['notifications'], ok: !!(window.Notification && Notification.requestPermission),
+      ask: function () { return Promise.resolve(Notification.requestPermission()).then(function (p) { if (sysWin) try { sysWin.postMessage(info(), '*'); } catch (e) {} return p === 'granted' ? 'granted' : 'denied'; }); } }
+  ].filter(function (p) { return p.ok; });
+  function pstate(p) {   // granted / denied / prompt — اللي المتصفح مش بيقول عليه بيتعامل كـ prompt
+    if (p.q[0] === 'notifications' && window.Notification) return Promise.resolve(Notification.permission === 'default' ? 'prompt' : Notification.permission);
+    if (!navigator.permissions || !navigator.permissions.query) return Promise.resolve('prompt');
+    return Promise.all(p.q.map(function (n) { return navigator.permissions.query({ name: n }).then(function (r) { return r.state; }).catch(function () { return 'prompt'; }); }))
+      .then(function (L) { return L.indexOf('denied') >= 0 ? 'denied' : L.every(function (x) { return x === 'granted'; }) ? 'granted' : 'prompt'; });
+  }
+  function runPerms() {
+    var i = 0, res = [];
+    function next() {
+      if (i >= PERMS.length) return finish();
+      var p = PERMS[i], n = i + 1, dots = PERMS.map(function (_, j) { return j === i ? '<b>●</b>' : '●'; }).join(' ');
+      pstate(p).then(function (st) {
+        if (st === 'granted') { res.push([p, 'granted']); i++; return next(); }
+        var den = st === 'denied';
+        show('<div class="dots">' + dots + '</div><div class="ic">' + p.ic + '</div><h3>اسمح ب' + p.t + '</h3><div>' + p.d + '</div>'
+          + (den ? '<div class="bad" style="margin-top:8px">رُفض هذا الإذن من قبل — يمكنك السماح به من إعدادات الجوال.</div><button class="btn" id="pn">التالي (' + n + ' من ' + PERMS.length + ')</button>'
+                 : '<div style="color:#666;font-size:13px;margin-top:6px">ستظهر رسالة من الجوال — اختر «سماح».</div><button class="btn" id="pa">اسمح</button><button class="lnk" id="pn">تخطَّ</button>'));
+        if (!den) $id('pa').onclick = function () {
+          this.disabled = true; this.textContent = '…';
+          p.ask().catch(function () { return 'denied'; }).then(function (r) { res.push([p, r]); i++; next(); });
+        };
+        $id('pn').onclick = function () { res.push([p, den ? 'denied' : 'skip']); i++; next(); };
+      });
+    }
+    function finish() {
+      ls('mnziPermDone', '1');
+      var miss = res.filter(function (x) { return x[1] !== 'granted'; });
+      show('<div class="ic">' + (miss.length ? '👍' : '✅') + '</div><h3>التطبيق جاهز</h3>'
+        + res.map(function (x) { return '<div>' + x[0].ic + ' ' + x[0].t + ': ' + (x[1] === 'granted' ? '<span class="ok">مسموح</span>' : '<span class="bad">غير مسموح</span>') + '</div>'; }).join('')
+        + (miss.length ? '<div style="color:#666;font-size:13px;margin-top:8px">للسماح به لاحقًا: إعدادات الجوال ← التطبيقات ← ' + APP_NAME + ' ← الأذونات' + (ios ? ' (في الآيفون: الإعدادات ← Safari أو ' + APP_NAME + ')' : '') + '.</div>' : '')
+        + '<button class="btn" id="go">ابدأ</button>');
+      $id('go').onclick = closeOv;
+    }
+    next();
+  }
+  if (standalone && !ls('mnziPermDone') && PERMS.length) setTimeout(runPerms, 1500);
+
+  /* 🔗 كلام النظام مع التطبيق: النظام جوه إطار، فالحاجات اللي المتصفح بيمنعها جوه الإطار التطبيق بيعملها:
+     hello ← يعرّف نفسه • title ← عنوان «MNZI | اسم الشركة» • share ← مشاركة PDF (واتساب) • dl ← تنزيل ملف • badge ← رقم على الأيقونة وإشعار • perm ← إذن الإشعارات
+     contacts ← يفتح أسماء الموبايل ويرجّع الرقم (أندرويد Chrome بس)
+     🛡️ بيقبل الرسايل من صفحات جوجل بس (script.google.com وملفات googleusercontent) — أي صفحة تانية بتتجاهل */
+  function okOrigin(o) { try { return /(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(new URL(o).hostname) && /^https:/.test(o); } catch (e) { return false; } }
+  function safeName(n) { return String(n || 'file').replace(/[\\\/:*?"<>|]/g, '-').slice(0, 120); }
+  function toFile(m) { var b = atob(m.b64), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new File([u], safeName(m.name), { type: m.mime || 'application/octet-stream' }); }
   function canShareFiles() { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] })); } catch (e) { return false; } }
-  /* رسايل من النظام: عدد الإشعارات على أيقونة التطبيق + إشعار الجهاز لما ييجي جديد والتطبيق في الخلفية */
+  function perm() { return window.Notification ? Notification.permission : 'unsupported'; }
+  function canContacts() { return !!(navigator.contacts && navigator.contacts.select); }
+  function info() { return { sana: 'shell', perm: perm(), share: canShareFiles(), contacts: canContacts() }; }
+  var baseTitle = APP_NAME, sysWin = null;   // sysWin: إطار النظام، عشان نبلّغه لما إذن الإشعارات يتغير
   window.addEventListener('message', function (e) {
-    var m = e.data || {}; if (!m.sana || !/(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(new URL(e.origin).hostname)) return;
-    var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
-    var reply = function (o) { try { e.source.postMessage(o, '*'); } catch (x) {} };
-    if (m.sana === 'hello') reply({ sana: 'shell', perm: perm, share: canShareFiles() });
-    else if (m.sana === 'share') {   // مشاركة PDF (واتساب) من قايمة المشاركة بتاعة الموبايل
+    var m = e.data || {}, src = e.source; if (!m.sana || !src || !okOrigin(e.origin)) return;
+    sysWin = src;
+    var reply = function (o) { try { src.postMessage(o, '*'); } catch (x) {} };
+    if (m.sana === 'hello') reply(info());
+    else if (m.sana === 'title') { if (typeof m.t === 'string') document.title = baseTitle = m.t.slice(0, 80); }   // «MNZI | اسم الشركة»
+    else if (m.sana === 'share') {
       var fl; try { fl = toFile(m); } catch (x) { return reply({ sana: 'shared', ok: false, err: 'bad' }); }
       if (!canShareFiles()) return reply({ sana: 'shared', ok: false, err: 'unsupported' });
-      navigator.share({ files: [fl], title: m.name, text: m.text || '' }).then(function () { reply({ sana: 'shared', ok: true }); }).catch(function (x) { reply({ sana: 'shared', ok: false, err: (x && x.name) || 'error' }); });
-    }
-    else if (m.sana === 'perm') { if ('Notification' in window) Notification.requestPermission().then(function (p) { reply({ sana: 'shell', perm: p, share: canShareFiles() }); }); }
-    else if (m.sana === 'dl' && m.b64) {   // تنزيل ملف (إكسيل التقارير) من الصفحة الأم
-      try { var b = atob(m.b64), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
-        var url = URL.createObjectURL(new Blob([u], { type: m.mime || 'application/octet-stream' })), a = document.createElement('a');
-        a.href = url; a.download = String(m.name || 'file').replace(/[\\\/:*?"<>|]/g, '-'); document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 3000); } catch (x) {}
-    }
-    else if (m.sana === 'badge') {
+      navigator.share({ files: [fl], title: safeName(m.name), text: m.text || '' }).then(function () { reply({ sana: 'shared', ok: true }); })
+        .catch(function (x) { reply({ sana: 'shared', ok: false, err: (x && x.name) || 'error' }); });
+    } else if (m.sana === 'dl' && m.b64) {
+      try { var url = URL.createObjectURL(toFile(m)), a = document.createElement('a'); a.href = url; a.download = safeName(m.name);
+        document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 3000); } catch (x) {}
+    } else if (m.sana === 'badge') {
       try { if (navigator.setAppBadge) { if (m.n) navigator.setAppBadge(m.n); else navigator.clearAppBadge(); } } catch (x) {}
-      document.title = (m.n ? '(' + m.n + ') ' : '') + 'سنا الأندلس';
-      if (m.notify && document.hidden && perm === 'granted') {
-        var o = { body: m.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'sana', renotify: true, dir: 'rtl', lang: 'ar' };
-        if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (r) { r.showNotification(m.title || 'سنا الأندلس', o); }).catch(function () { try { new Notification(m.title || 'سنا الأندلس', o); } catch (x) {} });
-        else { try { new Notification(m.title || 'سنا الأندلس', o); } catch (x) {} }
+      document.title = (m.n ? '(' + m.n + ') ' : '') + baseTitle;
+      if (m.notify && document.hidden && perm() === 'granted') {
+        var o = { body: String(m.body || ''), icon: 'icon-192.png', badge: 'icon-192.png', tag: 'mnzi', renotify: true, dir: 'rtl', lang: 'ar' }, t = String(m.title || APP_NAME);
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (r) { r.showNotification(t, o); }).catch(function () { try { new Notification(t, o); } catch (x) {} });
+        else { try { new Notification(t, o); } catch (x) {} }
       }
+    } else if (m.sana === 'perm') {
+      if (window.Notification && Notification.requestPermission) Notification.requestPermission().then(function () { reply(info()); });
+    } else if (m.sana === 'contacts') {
+      if (!canContacts()) return reply({ sana: 'picked', id: m.id, ok: false, err: 'unsupported' });
+      navigator.contacts.select(['name', 'tel'], { multiple: false }).then(function (L) {
+        var c = (L && L[0]) || {}; reply({ sana: 'picked', id: m.id, ok: !!(c.tel && c.tel.length), name: (c.name || [])[0] || '', tels: c.tel || [] });
+      }).catch(function (x) { reply({ sana: 'picked', id: m.id, ok: false, err: (x && x.name) || 'error' }); });
     }
   });
+})();
 </script>
 </body>
 </html>
